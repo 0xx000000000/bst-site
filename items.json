@@ -3,6 +3,25 @@
   "contact": "",
   "items": [
     {
+      "id": "007f3e01",
+      "title": "Hood sleeves grey tshirt",
+      "type": "T-shirts",
+      "size": "S",
+      "condition": "Very good",
+      "maker": "Balenciaga",
+      "batch": "MM",
+      "description": "Giant oversized hood integrated tshirt \nDemna signature fitting\nWorn only once \n\nMessage on discord - only working with PayPal invoice",
+      "measurements": {},
+      "photos": [
+        "photos/04b5c129-f248-4114-9af0-ed6b5f7547fe.jpg",
+        "photos/230440ff-665f-4f81-bd86-dfcce9e2f308.jpg",
+        "photos/2be573f3-a440-434b-8aa3-dde004b8addf.jpg",
+        "photos/e0c3fbaa-5e84-4f94-a269-9c01d67261b4.jpg",
+        "photos/bd0197c2-515e-4030-bad6-acb3864bd550.jpg"
+      ],
+      "sold": false
+    },
+    {
       "id": "f517fdd2",
       "title": "Straight crash denim oil",
       "type": "Pants",
