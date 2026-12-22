@@ -1,4 +1,4 @@
-import { contactHref, el, loadShop } from './shop.js';
+import { discordHref, el, loadShop } from './shop.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9,7 +9,7 @@ try {
   const item = shop.items.find((i) => i.id === id);
   if (item) {
     document.title = `${item.title}, ${item.size} | ${shop.name}`;
-    show(item, contactHref(shop.contact, `${item.title}, ${item.size}`));
+    show(item, discordHref(shop.contact));
     $('message').textContent = '';
   } else {
     $('message').textContent = 'This item is no longer listed.';
@@ -19,24 +19,58 @@ try {
   $('message').textContent = 'The item did not load. Refresh the page to try again.';
 }
 
+function facts(caption, rows) {
+  return el('table', {},
+    el('caption', { textContent: caption }),
+    el('tbody', {}, ...rows.map(([label, value]) =>
+      el('tr', {}, el('th', { scope: 'row', textContent: label }), el('td', { textContent: value })))));
+}
+
+// Full-screen viewer: swipe, arrow keys or buttons. Returns a function that opens it at one photo.
+function viewer(item) {
+  const strip = el('div', { className: 'strip' }, ...item.photos.map((src, i) =>
+    el('img', { src, loading: 'lazy', alt: `${item.title}, photo ${i + 1} of ${item.photos.length}` })));
+  const current = () => Math.round(strip.scrollLeft / strip.clientWidth);
+  const go = (i) => strip.scrollTo({ left: i * strip.clientWidth });
+  const count = el('span', {});
+  const button = (textContent, onclick) => el('button', { type: 'button', textContent, onclick });
+  const previous = button('Previous', () => go(current() - 1));
+  const next = button('Next', () => go(current() + 1));
+  const update = () => {
+    count.textContent = `${current() + 1} of ${item.photos.length}`;
+    previous.disabled = current() === 0;
+    next.disabled = current() === item.photos.length - 1;
+  };
+  const dialog = el('dialog', { className: 'viewer' }, strip,
+    el('div', { className: 'controls' }, previous, count, next, button('Close', () => dialog.close())));
+  dialog.setAttribute('aria-label', 'Photos');
+  strip.onscroll = update;
+  dialog.onkeydown = (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    go(current() + step);
+  };
+  document.body.append(dialog);
+  return (i) => { dialog.showModal(); go(i); update(); };
+}
+
 function show(item, contact) {
-  const measures = Object.entries(item.measurements);
+  const measures = Object.entries(item.measurements).map(([label, cm]) => [label, `${cm} cm`]);
+  const open = viewer(item);
   const info = el('div', { className: 'info' },
     el('p', { className: 'big-size', textContent: item.size }),
     el('h1', { textContent: item.title }),
-    el('p', { className: 'price', textContent: item.sold ? 'Sold' : item.price }));
+    el('p', { className: 'state', textContent: item.sold ? 'Sold' : 'Price to discuss on Discord' }),
+    facts('Details', [['Condition', item.condition], ...(item.maker ? [['Maker / batch', item.maker]] : [])]));
   if (item.description) info.append(el('p', { className: 'description', textContent: item.description }));
-  if (measures.length) {
-    info.append(el('table', {},
-      el('caption', { textContent: 'Measurements, laid flat' }),
-      el('tbody', {}, ...measures.map(([label, cm]) =>
-        el('tr', {}, el('th', { scope: 'row', textContent: label }), el('td', { textContent: `${cm} cm` }))))));
-  }
-  if (contact && !item.sold) info.append(el('a', { className: 'button', href: contact, textContent: 'Contact to buy' }));
+  if (measures.length) info.append(facts('Measurements, laid flat', measures));
+  if (contact && !item.sold) info.append(el('a', { className: 'button', href: contact, textContent: 'Message me on Discord' }));
 
   $('item').append(
     el('div', { className: 'photos' }, ...item.photos.map((src, i) =>
-      el('img', { src, alt: `${item.title}, photo ${i + 1} of ${item.photos.length}` }))),
+      el('button', { type: 'button', onclick: () => open(i) },
+        el('img', { src, alt: `Enlarge photo ${i + 1} of ${item.photos.length}` })))),
     info);
   $('item').hidden = false;
 }

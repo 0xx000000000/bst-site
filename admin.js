@@ -1,5 +1,5 @@
 import { REPO, publish, read } from './github.js';
-import { SIZES, TYPES, contactHref, el } from './shop.js';
+import { CONDITIONS, SIZES, TYPES, discordHref, el } from './shop.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('item-form');
@@ -77,7 +77,7 @@ function row(item) {
     el('img', { src: photoUrl({ path: item.photos[0] }), alt: '', loading: 'lazy' }),
     el('div', {},
       el('strong', { textContent: item.title }),
-      el('p', { textContent: `${item.type}, ${item.size}, ${item.price}${item.sold ? ' (sold)' : ''}` }),
+      el('p', { textContent: `${item.type}, ${item.size}, ${item.condition}${item.sold ? ' (sold)' : ''}` }),
       el('div', { className: 'actions' },
         action('Edit', () => openForm(item)),
         action(item.sold ? 'Mark as available' : 'Mark as sold', () => change('Saving…',
@@ -95,7 +95,7 @@ function openForm(item) {
   form.reset();
   photos = item ? item.photos.map((path) => ({ path })) : [];
   $('form-title').textContent = item ? 'Edit item' : 'New item';
-  for (const name of ['title', 'type', 'size', 'price', 'description']) if (item) fields[name].value = item[name];
+  for (const name of ['title', 'type', 'size', 'condition', 'maker', 'description']) if (item) fields[name].value = item[name];
   showMeasures(item?.measurements);
   showPhotos();
   dirty = false;
@@ -160,6 +160,7 @@ $('files').onchange = async () => {
   showPhotos();
 };
 
+fields.condition.append(...CONDITIONS.map((name) => el('option', { textContent: name })));
 fields.type.append(...Object.keys(TYPES).map((name) => el('option', { textContent: name })));
 $('size-list').append(...SIZES.map((value) => el('option', { value })));
 fields.type.onchange = () => showMeasures(readMeasures());
@@ -174,13 +175,14 @@ form.onsubmit = async (event) => {
     title: text('title'),
     type: text('type'),
     size: text('size').toUpperCase().replace(/\s+/g, ' '),
-    price: text('price'),
+    condition: text('condition'),
+    maker: text('maker'),
     description: text('description'),
     measurements: readMeasures(),
     photos: photos.map((photo) => photo.path),
     sold: editing?.sold || false,
   };
-  if (!item.title || !item.size || !item.price) return say('Title, size and price cannot be blank.', true);
+  if (!item.title || !item.size) return say('Title and size cannot be blank.', true);
   const saved = await save('Publishing…', `${editing ? 'Edit' : 'Add'}: ${item.title}`, (latest) => {
     const index = latest.items.findIndex((i) => i.id === item.id);
     if (index < 0) latest.items.unshift(item);
@@ -196,7 +198,7 @@ $('settings').onsubmit = async (event) => {
   const name = $('settings').elements.name.value.trim();
   const contact = $('settings').elements.contact.value.trim();
   if (!name) return say('The shop name cannot be blank.', true);
-  if (contact && !contactHref(contact)) return say('Contact must be an email address or a link starting with https://', true);
+  if (contact && !discordHref(contact)) return say('The Discord link must start with https://discord.gg/ or https://discord.com/', true);
   if (await save('Saving…', 'Update shop settings', (latest) => Object.assign(latest, { name, contact }))) showDesk();
 };
 
@@ -204,7 +206,7 @@ async function open() {
   if (await run('Loading…', async () => { ({ shop, head } = await read(token)); }, '')) {
     localStorage.setItem(KEY, token);
     showDesk();
-    if (!shop.contact) say('Buyers cannot reach you yet. Add a contact in Shop settings below.');
+    if (!shop.contact) say('Buyers cannot reach you yet. Add your Discord link in Shop settings below.');
   } else {
     view('login');
   }

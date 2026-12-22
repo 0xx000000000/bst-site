@@ -1,4 +1,4 @@
-import { TYPES, compareSizes, contactHref, el, loadShop, matches } from './shop.js';
+import { TYPES, compareSizes, discordHref, el, loadShop, matches } from './shop.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -25,7 +25,8 @@ function card(item) {
       el('img', { loading: 'lazy', src: item.photos[0], alt: '' }),
       el('span', { className: 'size', textContent: item.size }),
       el('span', { className: 'title', textContent: item.title }),
-      el('span', { className: 'price', textContent: item.sold ? 'Sold' : item.price })));
+      el('span', { className: 'state', textContent: item.sold ? 'Sold' : '' }),
+      el('span', { className: 'condition', textContent: item.condition })));
 }
 
 function render() {
@@ -46,7 +47,7 @@ function render() {
 try {
   const shop = await loadShop();
   document.title = $('name').textContent = shop.name;
-  const href = contactHref(shop.contact);
+  const href = discordHref(shop.contact);
   if (href) Object.assign($('contact'), { href, hidden: false });
   items = shop.items.sort((a, b) => !!a.sold - !!b.sold); // stable: newest first, sold last
   $('message').textContent = items.length ? '' : 'Nothing listed right now. Check back soon.';

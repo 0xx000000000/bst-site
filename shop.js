@@ -19,6 +19,8 @@ export const TYPES = {
   'Accessories': ['Length', 'Width'],
 };
 
+export const CONDITIONS = ['New with tags', 'New without tags', 'Very good', 'Good', 'Worn'];
+
 export const SIZES = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
 
 // Letter sizes first, smallest to largest, then the rest ("W30", "EU 42") in natural order.
@@ -30,13 +32,10 @@ export function compareSizes(a, b) {
 export const matches = (item, type, size) =>
   (!type || item.type === type) && (!size || item.size === size);
 
-// Accepts an email address or an https link; anything else gives ''.
-export function contactHref(contact, subject) {
+// Returns the link if it points to Discord, otherwise ''.
+export function discordHref(contact) {
   const text = (contact || '').trim();
-  if (/^[^\s@/:?]+@[^\s@/:?]+\.[^\s@/:?]+$/.test(text)) {
-    return `mailto:${text}` + (subject ? `?subject=${encodeURIComponent(subject)}` : '');
-  }
-  return /^https:\/\/\S+$/i.test(text) ? text : '';
+  return /^https:\/\/(www\.)?discord\.(gg|com)\/\S+$/i.test(text) ? text : '';
 }
 
 export async function loadShop() {

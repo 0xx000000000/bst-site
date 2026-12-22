@@ -33,7 +33,7 @@
         <label>Photos
           <input id="files" type="file" accept="image/*" multiple>
         </label>
-        <p class="hint">The first photo is the cover.</p>
+        <p class="hint">Select several at once, or come back to add more. The first photo is the cover.</p>
       </div>
       <div id="previews"></div>
       <label>Title <input name="title" required maxlength="100" placeholder="Levi's 70505 denim jacket"></label>
@@ -42,12 +42,15 @@
         <label>Size <input name="size" required maxlength="12" list="size-list" placeholder="M, W32, EU 42" autocomplete="off"></label>
         <datalist id="size-list"></datalist>
       </div>
-      <label>Price <input name="price" required maxlength="20" placeholder="€45"></label>
+      <div class="pair">
+        <label>Condition <select name="condition" required><option value="">Choose</option></select></label>
+        <label>Maker / batch <input name="maker" maxlength="60"></label>
+      </div>
       <fieldset>
         <legend>Measurements in cm <span class="hint">(leave blank to hide)</span></legend>
         <div id="measures" class="pair"></div>
       </fieldset>
-      <label>Description <textarea name="description" rows="5" maxlength="2000" placeholder="Condition, fabric, flaws"></textarea></label>
+      <label>Description <textarea name="description" rows="5" maxlength="2000" placeholder="Fabric, fit, flaws"></textarea></label>
       <div class="actions">
         <button class="button">Publish</button>
         <button id="cancel" class="plain" type="button">Cancel</button>
@@ -61,8 +64,8 @@
       <form id="settings">
         <label>Shop name <input name="name" required maxlength="40"></label>
         <div>
-          <label>Contact <input name="contact" placeholder="https://instagram.com/yourshop"></label>
-          <p class="hint">An https link or an email address. Buyers see it on every item.</p>
+          <label>Discord link <input name="contact" placeholder="https://discord.gg/yourserver"></label>
+          <p class="hint">A server invite that never expires, or your profile: https://discord.com/users/your-user-ID. Buyers see it on every item.</p>
         </div>
         <div><button class="button">Save settings</button></div>
       </form>

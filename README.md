@@ -1,6 +1,6 @@
 # bst-site
 
-Vitrine de vêtements d'occasion, hébergée gratuitement par GitHub Pages. Pas de paiement sur le site : l'acheteur te contacte.
+Vitrine de vêtements d'occasion, hébergée gratuitement par GitHub Pages. Ni prix ni paiement sur le site : tout se discute sur Discord.
 
 | | Adresse | Qui |
 |---|---|---|
@@ -33,7 +33,7 @@ Ne donne ce jeton à personne et ne le mets jamais dans un fichier du dépôt. E
 En bas de la page admin, **Shop settings** :
 
 - **Shop name** : le nom affiché en haut du site.
-- **Contact** : un lien `https://` (Instagram, Vinted, WhatsApp `https://wa.me/33…`) ou une adresse email. Il est visible par tous. Sans contact, le bouton « Contact to buy » n'apparaît pas.
+- **Discord link** : une invitation vers ton serveur (`https://discord.gg/…`, réglée pour ne jamais expirer) ou ton profil (`https://discord.com/users/` suivi de ton identifiant numérique). Il est visible par tous. Sans lien, le bouton « Message me on Discord » n'apparaît pas.
 
 ## 4. Gérer les articles
 
@@ -41,12 +41,14 @@ En bas de la page admin, **Shop settings** :
 |---|---|---|
 | Ajouter | **New item**, remplir, **Publish** | L'article apparaît en premier |
 | Modifier | **Edit**, puis **Publish** | La fiche est mise à jour |
-| Vendu | **Mark as sold** | L'article passe en fin de liste, grisé, « Sold » à la place du prix |
+| Vendu | **Mark as sold** | L'article passe en fin de liste, grisé, avec la mention « Sold » |
 | Remettre en vente | **Mark as available** | L'article redevient normal |
 | Supprimer | **Delete** | L'article et ses photos disparaissent |
 
-- **Photos** : plusieurs à la fois, depuis le téléphone ou l'ordinateur. **Make cover** choisit celle de la grille. Elles sont réduites à 1600 px et leurs métadonnées (dont la position GPS) sont effacées avant l'envoi.
+- **Photos** : autant que tu veux, plusieurs à la fois, depuis le téléphone ou l'ordinateur. Le visiteur clique sur une photo pour l'ouvrir en plein écran. **Make cover** choisit celle de la grille. Elles sont réduites à 1600 px et leurs métadonnées (dont la position GPS) sont effacées avant l'envoi.
 - **Size** : écris toujours une même taille de la même façon (`M`, `W32`, `EU 42`), car chaque écriture différente crée un filtre.
+- **Condition** : obligatoire, à choisir dans la liste.
+- **Maker / batch** : facultatif, non affiché si vide.
 - **Measurements** : en cm, vêtement à plat. Les champs dépendent du type. Un champ vide n'est pas affiché.
 - **Filtres** : seuls les types et tailles présents dans la liste sont proposés. L'adresse garde le filtre, donc `…/?type=Pants&size=W32` se partage.
 
@@ -68,5 +70,5 @@ GitHub Pages est prévu pour un site d'environ 1 Go et 100 Go de trafic par mois
 
 - `items.json` et `photos/` : le contenu, géré par l'admin.
 - `index.*` : la grille. `item.*` : la fiche. `admin.*` et `github.js` : l'admin.
-- `shop.js` : la liste des types de vêtements et de leurs mesures, à modifier ici.
+- `shop.js` : les listes des types, mesures et états, à modifier ici.
 - `node test.mjs` : vérifie les filtres et la publication.
