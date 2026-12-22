@@ -9,6 +9,7 @@ const KEY = 'bst-token';
 let token = localStorage.getItem(KEY);
 let shop, head;
 let editing = null; // the item being edited, or null for a new one
+let id; // set when the form opens, so publishing again after a lost reply cannot add a duplicate
 let photos = []; // { path } once published, { path, base64, url } before
 let dirty = false;
 let busy = false;
@@ -92,6 +93,7 @@ function row(item) {
 
 function openForm(item) {
   editing = item;
+  id = item?.id || crypto.randomUUID().slice(0, 8);
   form.reset();
   photos = item ? item.photos.map((path) => ({ path })) : [];
   $('form-title').textContent = item ? 'Edit item' : 'New item';
@@ -172,7 +174,7 @@ form.onsubmit = async (event) => {
   if (!photos.length) return say('Add at least one photo.', true);
   const text = (name) => fields[name].value.trim();
   const item = {
-    id: editing?.id || crypto.randomUUID().slice(0, 8),
+    id,
     title: text('title'),
     type: text('type'),
     size: text('size').toUpperCase().replace(/\s+/g, ' '),

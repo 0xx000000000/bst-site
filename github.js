@@ -2,6 +2,8 @@
 
 export const REPO = '0xx000000000/bst-site';
 const BRANCH = 'main';
+// Without this, GitHub writes the account's real email into the public history.
+const AUTHOR = { name: '0xx000000000', email: '170966515+0xx000000000@users.noreply.github.com' };
 
 async function api(token, path, { method = 'GET', body, raw } = {}) {
   const response = await fetch(`https://api.github.com/repos/${REPO}/${path}`, {
@@ -46,7 +48,7 @@ export async function publish(token, message, edit, uploads = []) {
   tree.push({ ...file, path: 'items.json', content: JSON.stringify(shop, null, 2) + '\n' });
 
   const newTree = await api(token, 'git/trees', { method: 'POST', body: { base_tree: base, tree } });
-  const commit = await api(token, 'git/commits', { method: 'POST', body: { message, tree: newTree.sha, parents: [head] } });
+  const commit = await api(token, 'git/commits', { method: 'POST', body: { message, tree: newTree.sha, parents: [head], author: AUTHOR, committer: AUTHOR } });
   await api(token, `git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
   return { head: commit.sha, shop };
 }

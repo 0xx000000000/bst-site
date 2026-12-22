@@ -58,8 +58,13 @@ try {
   const href = discordHref(shop.contact);
   if (href) Object.assign($('contact'), { href, hidden: false });
   items = shop.items.sort((a, b) => !!a.sold - !!b.sold); // stable: newest first, sold last
-  if (items.length) render();
-  else $('message').textContent = 'Nothing listed right now. Check back soon.';
+  if (items.length) {
+    render();
+    // On phones the rows scroll sideways: bring filters set by the link into view.
+    for (const button of document.querySelectorAll('[aria-pressed=true]')) button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  } else {
+    $('message').textContent = 'Nothing listed right now. Check back soon.';
+  }
 } catch (error) {
   console.error(error);
   $('message').textContent = 'The listings did not load. Refresh the page to try again.';

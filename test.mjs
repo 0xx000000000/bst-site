@@ -31,6 +31,8 @@ const { tree } = sent['POST git/trees'];
 assert.deepEqual(tree.map((entry) => entry.path), ['photos/a.jpg', 'photos/b.jpg', 'items.json']);
 assert.equal(tree[0].sha, null);
 assert.deepEqual(sent['POST git/commits'].parents, ['head']);
+assert.match(sent['POST git/commits'].author.email, /@users\.noreply\.github\.com$/);
+assert.match(sent['POST git/commits'].committer.email, /@users\.noreply\.github\.com$/);
 assert.equal(sent['PATCH git/refs/heads/main'].force, false);
 
 console.log('ok');
