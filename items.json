@@ -3,6 +3,30 @@
   "contact": "",
   "items": [
     {
+      "id": "83d4612d",
+      "title": "Bowling black hand bag",
+      "type": "Accessories",
+      "size": "OS",
+      "condition": "Very good",
+      "maker": "3RD",
+      "batch": "K8",
+      "description": "Beautiful bag \nUsed few times still in very good condition",
+      "measurements": {},
+      "photos": [
+        "photos/f456ae05-e111-4774-9cdf-189ee59adf85.jpg",
+        "photos/c20bae0f-27f3-426f-af58-8a65cecb994a.jpg",
+        "photos/ee04812d-7103-4001-9b30-b34424f36d7e.jpg",
+        "photos/c15247b8-b452-403e-b51f-186e6db5860c.jpg",
+        "photos/99b7708f-00f5-47ed-82e7-00e6cd468905.jpg",
+        "photos/099c7a04-ed79-4d16-935c-1143bc253e47.jpg",
+        "photos/00688b80-119d-489b-8284-853c4f789c5e.jpg",
+        "photos/52a14adb-e591-4237-83f9-017400b0816a.jpg",
+        "photos/c3b99c2d-bc0f-490b-bdc9-c4b345396573.jpg",
+        "photos/0bb58121-d5cb-4790-86a6-07b7836e033b.jpg"
+      ],
+      "sold": false
+    },
+    {
       "id": "22cad2e5",
       "title": "Leopard hoodie zip up hoodie",
       "type": "Jackets",
