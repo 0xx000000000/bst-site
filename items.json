@@ -1,5 +1,26 @@
 {
   "name": "BST - Skript64",
   "contact": "",
-  "items": []
+  "items": [
+    {
+      "id": "e0e68e32",
+      "title": "White texas seranade belt",
+      "type": "Accessories",
+      "size": "76",
+      "condition": "Very good",
+      "maker": "ERD",
+      "batch": "enfantxxs / opera",
+      "description": "Very good cond some black marks or forming it adds a very nice charm to the off white color or the belt \n\nContact discord - Working with paypal invoice only",
+      "measurements": {},
+      "photos": [
+        "photos/0d45d05a-3aff-451b-85c9-285135bed4a1.jpg",
+        "photos/37a376fb-c624-4676-9eef-441b38c66afe.jpg",
+        "photos/566af1a8-8876-43c6-8c50-35d8133bb24e.jpg",
+        "photos/10eaf72d-ddee-4270-aa23-f2cd6bb78fb5.jpg",
+        "photos/726e2562-0115-48af-ac8b-b1c6580f74c4.jpg",
+        "photos/f08242ec-94c5-4816-8b01-a4a282021825.jpg"
+      ],
+      "sold": false
+    }
+  ]
 }
