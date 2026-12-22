@@ -3,6 +3,25 @@
   "contact": "",
   "items": [
     {
+      "id": "160b7bfb",
+      "title": "Mussolini boxed tshirt",
+      "type": "T-shirts",
+      "size": "M",
+      "condition": "Very good",
+      "maker": "ERD",
+      "batch": "MM",
+      "description": "Worn few times very good condition !\nNice boxy fit and soft material \n\nMessage me on discord - working with PayPal invoice only",
+      "measurements": {},
+      "photos": [
+        "photos/688eea62-167f-44ec-8811-a04363b9e4bc.jpg",
+        "photos/a7c8e62e-138b-479d-b1c1-03bc78d51e41.jpg",
+        "photos/858fda4c-727d-4e20-a7ba-06636e364648.jpg",
+        "photos/f10861da-db5a-4e1d-be09-858f92262944.jpg",
+        "photos/99d31854-3514-4ab6-850e-c452988f64c9.jpg"
+      ],
+      "sold": false
+    },
+    {
       "id": "077fc9e2",
       "title": "Goodbye Johnny red belt",
       "type": "Accessories",
