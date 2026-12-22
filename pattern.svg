@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" fill="none" stroke-width="1.6">
-  <path stroke="#d6202f" d="M-20 90C180 60 260 190 300 330S420 560 700 540s300-190 430-210"/>
-  <path stroke="#d6202f" stroke-dasharray="14 6" d="M-20 120C170 92 236 210 276 350S410 592 700 572s312-190 430-208"/>
-  <path stroke="#1b57b5" stroke-dasharray="22 6 3 6" d="M160-20c30 210 200 260 360 250S860 90 900-20"/>
-  <path stroke="#1b57b5" d="M130-20c32 236 220 292 390 282S892 104 932-20"/>
-  <path stroke="#127a48" stroke-dasharray="7 6" d="M620 720c-10-220 90-330 250-350s200 40 260 30"/>
-  <path stroke="#111" d="M-20 610h330l60-150 110 260M860 120l14 30 14-30"/>
-</svg>

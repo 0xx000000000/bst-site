@@ -1,4 +1,4 @@
-import { discordHref, el, loadShop, sizeLine } from './shop.js';
+import { discordHref, el, loadShop } from './shop.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9,7 +9,6 @@ try {
   const item = shop.items.find((i) => i.id === id);
   if (item) {
     document.title = `${item.title}, ${item.size} | ${shop.name}`;
-    $('item').dataset.line = sizeLine(item.size, shop.items);
     show(item, discordHref(shop.contact));
     $('message').textContent = '';
   } else {
@@ -59,14 +58,18 @@ function viewer(item) {
 function show(item, contact) {
   const measures = Object.entries(item.measurements).map(([label, cm]) => [label, `${cm} cm`]);
   const open = viewer(item);
+  const details = el('div', { className: 'details' },
+    facts('Details', [['Condition', item.condition], ['Batch', item.batch]].filter(([, value]) => value)));
+  if (measures.length) details.append(facts('Measurements, laid flat', measures));
+  if (item.description) details.append(el('p', { className: 'description', textContent: item.description }));
+
   const info = el('div', { className: 'info' },
-    el('p', { className: 'big-size', textContent: item.size }),
+    el('p', { className: 'maker', textContent: item.maker }),
     el('h1', { textContent: item.title }),
     el('p', { className: 'state', textContent: item.sold ? 'Sold' : 'Price to discuss on Discord' }),
-    facts('Details', [['Condition', item.condition], ['Maker', item.maker], ['Batch', item.batch]].filter(([, value]) => value)));
-  if (item.description) info.append(el('p', { className: 'description', textContent: item.description }));
-  if (measures.length) info.append(facts('Measurements, laid flat', measures));
+    el('p', { className: 'size-box' }, 'Size ', el('b', { textContent: item.size })));
   if (contact && !item.sold) info.append(el('a', { className: 'button', href: contact, textContent: 'Message me on Discord' }));
+  info.append(details);
 
   $('item').append(
     el('div', { className: 'photos' }, ...item.photos.map((src, i) =>

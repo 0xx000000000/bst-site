@@ -1,4 +1,4 @@
-import { TYPES, compareSizes, discordHref, el, loadShop, matches, sizeLine } from './shop.js';
+import { TYPES, compareSizes, discordHref, el, loadShop, matches } from './shop.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -21,15 +21,13 @@ function choices(box, all, values, selected, choose) {
 }
 
 function card(item) {
-  const li = el('li', { className: item.sold ? 'sold' : '' },
+  return el('li', { className: item.sold ? 'sold' : '' },
     el('a', { href: `item.html?id=${encodeURIComponent(item.id)}` },
       el('img', { loading: 'lazy', src: item.photos[0], alt: '' }),
-      el('span', { className: 'size', textContent: item.size }),
+      el('span', { className: 'maker', textContent: item.maker }),
       el('span', { className: 'title', textContent: item.title }),
-      el('span', { className: 'state', textContent: item.sold ? 'Sold' : '' }),
-      el('span', { className: 'condition', textContent: item.condition })));
-  li.dataset.line = sizeLine(item.size, items);
-  return li;
+      el('span', {}, el('b', { textContent: item.size }), ` ${item.condition}`),
+      el('span', { className: 'badge', textContent: item.sold ? 'Sold' : '' })));
 }
 
 function render() {
@@ -41,13 +39,14 @@ function render() {
   const sizes = [...new Set(items.filter((i) => matches(i, type, maker)).map((i) => i.size))].sort(compareSizes);
   if (!sizes.includes(size)) size = '';
 
-  $('sizes').classList.toggle('chosen', !!size);
-  choices($('sizes'), 'All', sizes, size, (value) => { size = value; });
-  for (const button of [...$('sizes').children].slice(1)) button.dataset.line = sizeLine(button.textContent, items);
+  choices($('sizes'), 'All sizes', sizes, size, (value) => { size = value; });
   choices($('types'), 'All types', types, type, (value) => { type = value; });
   $('makers').hidden = !makers.length;
   choices($('makers'), 'All makers', makers, maker, (value) => { maker = value; });
-  $('grid').replaceChildren(...items.filter((i) => matches(i, type, maker, size)).map(card));
+  const found = items.filter((i) => matches(i, type, maker, size));
+  $('grid').replaceChildren(...found.map(card));
+  $('heading').textContent = type || 'All clothes';
+  $('message').textContent = found.length === 1 ? '1 item' : `${found.length} items`;
 
   const query = new URLSearchParams(Object.entries({ type, maker, size }).filter(([, v]) => v)).toString();
   history.replaceState(null, '', query ? `?${query}` : location.pathname);
@@ -59,8 +58,8 @@ try {
   const href = discordHref(shop.contact);
   if (href) Object.assign($('contact'), { href, hidden: false });
   items = shop.items.sort((a, b) => !!a.sold - !!b.sold); // stable: newest first, sold last
-  $('message').textContent = items.length ? '' : 'Nothing listed right now. Check back soon.';
   if (items.length) render();
+  else $('message').textContent = 'Nothing listed right now. Check back soon.';
 } catch (error) {
   console.error(error);
   $('message').textContent = 'The listings did not load. Refresh the page to try again.';

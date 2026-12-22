@@ -1,10 +1,9 @@
 // Run with: node test.mjs
 import assert from 'node:assert/strict';
 import { publish } from './github.js';
-import { compareSizes, discordHref, matches, sizeLine } from './shop.js';
+import { compareSizes, discordHref, matches } from './shop.js';
 
 assert.deepEqual(['W32', 'XL', 'EU 42', 'S', 'W30', 'M'].sort(compareSizes), ['S', 'M', 'XL', 'EU 42', 'W30', 'W32']);
-assert.equal(sizeLine('W30', ['W30', 'S', 'M', 'S', 'L', 'XL'].map((size) => ({ size }))), 0); // fifth size: back to the first line
 const pants = { type: 'Pants', maker: 'Geoffrey B. Small', size: 'M' };
 assert.equal(matches(pants, 'Pants'), true);
 assert.equal(matches(pants, '', 'Geoffrey B. Small', 'M'), true);

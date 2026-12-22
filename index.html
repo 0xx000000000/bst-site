@@ -11,16 +11,21 @@
   <script type="module" src="index.js"></script>
 </head>
 <body>
-  <header class="top">
-    <h1 id="name">BST</h1>
-    <p>Second-hand clothes</p>
+  <div class="band">
+    <p>Second-hand clothes, prices on Discord</p>
     <a id="contact" hidden>Discord</a>
+  </div>
+  <header class="top">
+    <p><a href="./" id="name" class="home">BST</a></p>
+    <div id="types" class="types" role="group" aria-label="Filter by type"></div>
   </header>
   <main>
+    <h1 id="heading">All clothes</h1>
     <div id="sizes" class="sizes" role="group" aria-label="Filter by size"></div>
-    <div id="types" class="types" role="group" aria-label="Filter by type"></div>
-    <div id="makers" class="types" role="group" aria-label="Filter by maker" hidden></div>
-    <p id="message" role="status">Loading…</p>
+    <div class="bar">
+      <p id="message" role="status">Loading…</p>
+      <div id="makers" class="types" role="group" aria-label="Filter by maker" hidden></div>
+    </div>
     <ul id="grid" class="grid"></ul>
   </main>
   <noscript>This site needs JavaScript to show the listings.</noscript>
