@@ -29,6 +29,10 @@ export function compareSizes(a, b) {
   return rank(a) - rank(b) || a.localeCompare(b, 'en', { numeric: true });
 }
 
+// Each size keeps one of the four pattern-sheet lines (see data-line in style.css) on every page.
+export const sizeLine = (size, items) =>
+  [...new Set(items.map((item) => item.size))].sort(compareSizes).indexOf(size) % 4;
+
 export const matches = (item, type, maker, size) =>
   (!type || item.type === type) && (!maker || item.maker === maker) && (!size || item.size === size);
 

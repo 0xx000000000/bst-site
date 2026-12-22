@@ -1,4 +1,4 @@
-import { discordHref, el, loadShop } from './shop.js';
+import { discordHref, el, loadShop, sizeLine } from './shop.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -9,6 +9,7 @@ try {
   const item = shop.items.find((i) => i.id === id);
   if (item) {
     document.title = `${item.title}, ${item.size} | ${shop.name}`;
+    $('item').dataset.line = sizeLine(item.size, shop.items);
     show(item, discordHref(shop.contact));
     $('message').textContent = '';
   } else {

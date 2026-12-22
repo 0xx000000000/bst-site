@@ -1,4 +1,4 @@
-import { TYPES, compareSizes, discordHref, el, loadShop, matches } from './shop.js';
+import { TYPES, compareSizes, discordHref, el, loadShop, matches, sizeLine } from './shop.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -21,13 +21,15 @@ function choices(box, all, values, selected, choose) {
 }
 
 function card(item) {
-  return el('li', { className: item.sold ? 'sold' : '' },
+  const li = el('li', { className: item.sold ? 'sold' : '' },
     el('a', { href: `item.html?id=${encodeURIComponent(item.id)}` },
       el('img', { loading: 'lazy', src: item.photos[0], alt: '' }),
       el('span', { className: 'size', textContent: item.size }),
       el('span', { className: 'title', textContent: item.title }),
       el('span', { className: 'state', textContent: item.sold ? 'Sold' : '' }),
       el('span', { className: 'condition', textContent: item.condition })));
+  li.dataset.line = sizeLine(item.size, items);
+  return li;
 }
 
 function render() {
@@ -41,6 +43,7 @@ function render() {
 
   $('sizes').classList.toggle('chosen', !!size);
   choices($('sizes'), 'All', sizes, size, (value) => { size = value; });
+  for (const button of [...$('sizes').children].slice(1)) button.dataset.line = sizeLine(button.textContent, items);
   choices($('types'), 'All types', types, type, (value) => { type = value; });
   $('makers').hidden = !makers.length;
   choices($('makers'), 'All makers', makers, maker, (value) => { maker = value; });
