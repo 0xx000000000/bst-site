@@ -44,8 +44,10 @@
       </div>
       <div class="pair">
         <label>Condition <select name="condition" required><option value="">Choose</option></select></label>
-        <label>Maker / batch <input name="maker" maxlength="60"></label>
+        <label>Maker <input name="maker" maxlength="60" list="maker-list" placeholder="Geoffrey B. Small" autocomplete="off"></label>
+        <datalist id="maker-list"></datalist>
       </div>
+      <label>Batch or version <input name="batch" maxlength="60"></label>
       <fieldset>
         <legend>Measurements in cm <span class="hint">(leave blank to hide)</span></legend>
         <div id="measures" class="pair"></div>

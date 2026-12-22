@@ -48,9 +48,10 @@ En bas de la page admin, **Shop settings** :
 - **Photos** : autant que tu veux, plusieurs à la fois, depuis le téléphone ou l'ordinateur. Le visiteur clique sur une photo pour l'ouvrir en plein écran. **Make cover** choisit celle de la grille. Elles sont réduites à 1600 px et leurs métadonnées (dont la position GPS) sont effacées avant l'envoi.
 - **Size** : écris toujours une même taille de la même façon (`M`, `W32`, `EU 42`), car chaque écriture différente crée un filtre.
 - **Condition** : obligatoire, à choisir dans la liste.
-- **Maker / batch** : facultatif, non affiché si vide.
+- **Maker** : facultatif. Sert de filtre sur la vitrine : garde toujours la même orthographe, les noms déjà utilisés sont proposés.
+- **Batch or version** : facultatif, affiché sur la fiche seulement.
 - **Measurements** : en cm, vêtement à plat. Les champs dépendent du type. Un champ vide n'est pas affiché.
-- **Filtres** : seuls les types et tailles présents dans la liste sont proposés. L'adresse garde le filtre, donc `…/?type=Pants&size=W32` se partage.
+- **Filtres** : seuls les types, créateurs et tailles présents dans la liste sont proposés. L'adresse garde le filtre, donc `…/?type=Pants&size=W32` se partage.
 
 Un changement met une ou deux minutes à apparaître sur la vitrine.
 

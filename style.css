@@ -37,7 +37,8 @@ button { cursor: pointer; }
 .sizes { gap: 0 .38em; margin: 20px 0 14px -.05em; font-size: clamp(2.5rem, 7vw, 5.5rem); }
 .sizes button { font-weight: 700; line-height: 1.05; letter-spacing: -.045em; }
 .sizes.chosen button:not([aria-pressed=true]) { color: var(--faded); }
-.types { gap: 0 20px; margin-bottom: 28px; }
+.types { gap: 0 20px; }
+.grid { margin-top: 28px; }
 .types button { padding: 6px 0; }
 .types button[aria-pressed=true] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .sizes button:hover, .types button:hover { color: var(--blue) !important; }

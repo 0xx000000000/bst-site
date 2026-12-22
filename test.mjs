@@ -4,8 +4,11 @@ import { publish } from './github.js';
 import { compareSizes, discordHref, matches } from './shop.js';
 
 assert.deepEqual(['W32', 'XL', 'EU 42', 'S', 'W30', 'M'].sort(compareSizes), ['S', 'M', 'XL', 'EU 42', 'W30', 'W32']);
-assert.equal(matches({ type: 'Pants', size: 'M' }, 'Pants', ''), true);
-assert.equal(matches({ type: 'Pants', size: 'M' }, 'Pants', 'L'), false);
+const pants = { type: 'Pants', maker: 'Geoffrey B. Small', size: 'M' };
+assert.equal(matches(pants, 'Pants'), true);
+assert.equal(matches(pants, '', 'Geoffrey B. Small', 'M'), true);
+assert.equal(matches(pants, 'Pants', 'Maurizio Amadei'), false);
+assert.equal(matches(pants, 'Pants', '', 'L'), false);
 assert.equal(discordHref(' https://discord.gg/abc '), 'https://discord.gg/abc');
 assert.equal(discordHref('https://discord.gg.evil.com/abc'), '');
 assert.equal(discordHref('javascript:alert(1)'), '');

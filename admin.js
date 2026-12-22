@@ -95,7 +95,8 @@ function openForm(item) {
   form.reset();
   photos = item ? item.photos.map((path) => ({ path })) : [];
   $('form-title').textContent = item ? 'Edit item' : 'New item';
-  for (const name of ['title', 'type', 'size', 'condition', 'maker', 'description']) if (item) fields[name].value = item[name];
+  for (const name of ['title', 'type', 'size', 'condition', 'maker', 'batch', 'description']) if (item) fields[name].value = item[name];
+  $('maker-list').replaceChildren(...[...new Set(shop.items.map((i) => i.maker))].map((value) => el('option', { value })));
   showMeasures(item?.measurements);
   showPhotos();
   dirty = false;
@@ -177,6 +178,7 @@ form.onsubmit = async (event) => {
     size: text('size').toUpperCase().replace(/\s+/g, ' '),
     condition: text('condition'),
     maker: text('maker'),
+    batch: text('batch'),
     description: text('description'),
     measurements: readMeasures(),
     photos: photos.map((photo) => photo.path),

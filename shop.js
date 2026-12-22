@@ -29,8 +29,8 @@ export function compareSizes(a, b) {
   return rank(a) - rank(b) || a.localeCompare(b, 'en', { numeric: true });
 }
 
-export const matches = (item, type, size) =>
-  (!type || item.type === type) && (!size || item.size === size);
+export const matches = (item, type, maker, size) =>
+  (!type || item.type === type) && (!maker || item.maker === maker) && (!size || item.size === size);
 
 // Returns the link if it points to Discord, otherwise ''.
 export function discordHref(contact) {

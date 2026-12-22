@@ -3,17 +3,18 @@ import { TYPES, compareSizes, discordHref, el, loadShop, matches } from './shop.
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 let type = params.get('type') || '';
+let maker = params.get('maker') || '';
 let size = params.get('size') || '';
 let items = [];
 
-function choices(box, values, selected, choose) {
+function choices(box, all, values, selected, choose) {
   box.replaceChildren(...['', ...values].map((value) => {
-    const button = el('button', { type: 'button', textContent: value || 'All' });
+    const button = el('button', { type: 'button', textContent: value || all });
     button.setAttribute('aria-pressed', value === selected);
     button.onclick = () => {
       choose(value);
       render();
-      [...box.children].find((b) => b.textContent === (value || 'All'))?.focus();
+      [...box.children].find((b) => b.textContent === (value || all))?.focus();
     };
     return button;
   }));
@@ -32,15 +33,20 @@ function card(item) {
 function render() {
   const types = Object.keys(TYPES).filter((t) => items.some((i) => i.type === t));
   if (!types.includes(type)) type = '';
-  const sizes = [...new Set(items.filter((i) => matches(i, type)).map((i) => i.size))].sort(compareSizes);
+  const makers = [...new Set(items.filter((i) => matches(i, type)).map((i) => i.maker))].filter(Boolean)
+    .sort((a, b) => a.localeCompare(b, 'en'));
+  if (!makers.includes(maker)) maker = '';
+  const sizes = [...new Set(items.filter((i) => matches(i, type, maker)).map((i) => i.size))].sort(compareSizes);
   if (!sizes.includes(size)) size = '';
 
   $('sizes').classList.toggle('chosen', !!size);
-  choices($('sizes'), sizes, size, (value) => { size = value; });
-  choices($('types'), types, type, (value) => { type = value; });
-  $('grid').replaceChildren(...items.filter((i) => matches(i, type, size)).map(card));
+  choices($('sizes'), 'All', sizes, size, (value) => { size = value; });
+  choices($('types'), 'All types', types, type, (value) => { type = value; });
+  $('makers').hidden = !makers.length;
+  choices($('makers'), 'All makers', makers, maker, (value) => { maker = value; });
+  $('grid').replaceChildren(...items.filter((i) => matches(i, type, maker, size)).map(card));
 
-  const query = new URLSearchParams(Object.entries({ type, size }).filter(([, v]) => v)).toString();
+  const query = new URLSearchParams(Object.entries({ type, maker, size }).filter(([, v]) => v)).toString();
   history.replaceState(null, '', query ? `?${query}` : location.pathname);
 }
 

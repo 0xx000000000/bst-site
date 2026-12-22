@@ -62,7 +62,7 @@ function show(item, contact) {
     el('p', { className: 'big-size', textContent: item.size }),
     el('h1', { textContent: item.title }),
     el('p', { className: 'state', textContent: item.sold ? 'Sold' : 'Price to discuss on Discord' }),
-    facts('Details', [['Condition', item.condition], ...(item.maker ? [['Maker / batch', item.maker]] : [])]));
+    facts('Details', [['Condition', item.condition], ['Maker', item.maker], ['Batch', item.batch]].filter(([, value]) => value)));
   if (item.description) info.append(el('p', { className: 'description', textContent: item.description }));
   if (measures.length) info.append(facts('Measurements, laid flat', measures));
   if (contact && !item.sold) info.append(el('a', { className: 'button', href: contact, textContent: 'Message me on Discord' }));
