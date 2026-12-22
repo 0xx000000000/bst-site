@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Admin</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body class="admin">
+  <header class="top">
+    <h1>Admin</h1>
+    <p><a href="./" target="_blank">View site</a></p>
+    <button id="sign-out" class="plain" type="button" hidden>Sign out</button>
+  </header>
+  <main>
+    <p id="status" role="status"></p>
+
+    <form id="login" hidden>
+      <label>GitHub access token
+        <input name="token" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="hint">The README explains how to create one. It stays in this browser until you sign out.</p>
+      <div><button class="button">Sign in</button></div>
+    </form>
+
+    <form id="item-form" hidden>
+      <h2 id="form-title">New item</h2>
+      <div>
+        <label>Photos
+          <input id="files" type="file" accept="image/*" multiple>
+        </label>
+        <p class="hint">The first photo is the cover.</p>
+      </div>
+      <div id="previews"></div>
+      <label>Title <input name="title" required maxlength="100" placeholder="Levi's 70505 denim jacket"></label>
+      <div class="pair">
+        <label>Type <select name="type" required></select></label>
+        <label>Size <input name="size" required maxlength="12" list="size-list" placeholder="M, W32, EU 42" autocomplete="off"></label>
+        <datalist id="size-list"></datalist>
+      </div>
+      <label>Price <input name="price" required maxlength="20" placeholder="€45"></label>
+      <fieldset>
+        <legend>Measurements in cm <span class="hint">(leave blank to hide)</span></legend>
+        <div id="measures" class="pair"></div>
+      </fieldset>
+      <label>Description <textarea name="description" rows="5" maxlength="2000" placeholder="Condition, fabric, flaws"></textarea></label>
+      <div class="actions">
+        <button class="button">Publish</button>
+        <button id="cancel" class="plain" type="button">Cancel</button>
+      </div>
+    </form>
+
+    <section id="desk" hidden>
+      <p><button id="new" class="button" type="button">New item</button></p>
+      <ul id="list"></ul>
+      <h2>Shop settings</h2>
+      <form id="settings">
+        <label>Shop name <input name="name" required maxlength="40"></label>
+        <div>
+          <label>Contact <input name="contact" placeholder="https://instagram.com/yourshop"></label>
+          <p class="hint">An https link or an email address. Buyers see it on every item.</p>
+        </div>
+        <div><button class="button">Save settings</button></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

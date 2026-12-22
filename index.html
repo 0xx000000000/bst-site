@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>BST</title>
+  <meta name="description" content="Second-hand clothes, listed by size and type.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="index.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1 id="name">BST</h1>
+    <p>Second-hand clothes</p>
+    <a id="contact" hidden>Contact</a>
+  </header>
+  <main>
+    <div id="sizes" class="sizes" role="group" aria-label="Filter by size"></div>
+    <div id="types" class="types" role="group" aria-label="Filter by type"></div>
+    <p id="message" role="status">Loading…</p>
+    <ul id="grid" class="grid"></ul>
+  </main>
+  <noscript>This site needs JavaScript to show the listings.</noscript>
+</body>
+</html>
