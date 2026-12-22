@@ -3,6 +3,24 @@
   "contact": "",
   "items": [
     {
+      "id": "077fc9e2",
+      "title": "Goodbye Johnny red belt",
+      "type": "Accessories",
+      "size": "75",
+      "condition": "Very good",
+      "maker": "ERD",
+      "batch": "enfantxxs / opera",
+      "description": "Red belt worn a couple times\n\nMessage me on discord - working with paypal invoice only",
+      "measurements": {},
+      "photos": [
+        "photos/bee07dc8-3412-4423-a941-29b296d22914.jpg",
+        "photos/48c73220-7519-4eed-90d1-facd0a0d8ff7.jpg",
+        "photos/9de4a98d-168e-4616-b777-a7e78bf90b82.jpg",
+        "photos/303ccee0-08c3-47c8-9e2f-60fa600db3aa.jpg"
+      ],
+      "sold": false
+    },
+    {
       "id": "e0e68e32",
       "title": "White texas seranade belt",
       "type": "Accessories",
