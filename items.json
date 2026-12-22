@@ -3,6 +3,29 @@
   "contact": "",
   "items": [
     {
+      "id": "ada17089",
+      "title": "03 slim jeans",
+      "type": "Pants",
+      "size": "W28",
+      "condition": "Very good",
+      "maker": "Di0r",
+      "batch": "Ashmade",
+      "description": "Worn two times\nSlim and long hedi slimane \n\nMessage on discord - only working with PayPal invoice",
+      "measurements": {},
+      "photos": [
+        "photos/e62f6791-afa6-4f59-b4a0-268c9a3384c6.jpg",
+        "photos/64e9644e-e3c2-4488-b7b9-9de09c41fc6f.jpg",
+        "photos/a8c259e1-e173-4eae-8a9c-4e8833c49d1b.jpg",
+        "photos/4fcfdc4b-f75f-4902-b131-1d4ee06ad1af.jpg",
+        "photos/630ba2af-e8e6-4020-8356-45a176deff74.jpg",
+        "photos/36e1d5c9-f83a-420f-9b88-a7fffd73bcb5.jpg",
+        "photos/42ceccf0-3f37-4601-abfd-b60efdc6b21a.jpg",
+        "photos/a6bded4b-2ca8-40ed-b273-7e02a585bf4a.jpg",
+        "photos/4da8599b-707c-4697-b7b1-198fa2c6a1b4.jpg"
+      ],
+      "sold": false
+    },
+    {
       "id": "007f3e01",
       "title": "Hood sleeves grey tshirt",
       "type": "T-shirts",
